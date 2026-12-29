@@ -1,0 +1,25 @@
+name: Gameplay tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gameplay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript modules
+        run: |
+          node --check dist/engine.mjs
+          node --check dist/game.mjs
+          node --check dist/world.mjs
+          node --check dist/fallback.mjs
+      - name: Run gameplay tests
+        run: node tests/engine.test.mjs
