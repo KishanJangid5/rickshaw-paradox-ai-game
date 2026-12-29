@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Rickshaw Paradox — a 60-second arcade delivery game where your previous routes become your biggest rivals.">
+<meta name="theme-color" content="#101b29">
+<title>Rickshaw Paradox | Race Your Echo</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./style.css">
+</head><body>
+<main id="app">
+  <div id="world" aria-label="3D game board"></div>
+  <div id="vignette"></div>
+  <header class="hud">
+    <div class="brand"><div class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30h29V16H19l-8 9H4z" fill="#ffca54"/><path d="M19 16h14v-5H20z" fill="#f8a332"/><path d="M16 24l5-6h10v6z" fill="#153a41"/><circle cx="11" cy="32" r="5" fill="#202c33" stroke="#ffca54" stroke-width="2"/><circle cx="31" cy="32" r="5" fill="#202c33" stroke="#ffca54" stroke-width="2"/><path d="M36 17l5 0m-5 5h4m-4 5h3" stroke="#77f6e0" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><span class="brand-kicker">MONSOON CITY ARCADE</span><b>RICKSHAW <span>PARADOX</span></b></div></div>
+    <div class="stats" aria-label="Game statistics">
+      <div class="stat timer" id="timerCard"><span>TIME LEFT</span><strong id="time">60.0<span>s</span></strong><div class="time-track"><i id="timebar"></i></div></div>
+      <div class="stat"><span>SCORE</span><strong id="score">0000</strong><small id="combo">COMBO ×1</small></div>
+      <div class="stat parcels"><span>DELIVERIES</span><strong id="deliveries">0<span> / ∞</span></strong><small id="echoCount">0 ECHOES</small></div>
+    </div>
+    <div class="hud-buttons"><button id="sound" class="icon-btn" aria-label="Toggle sound" title="Sound on/off">♫<span class="hide-on-mobile"> SOUND</span></button><button id="pause" class="icon-btn" aria-label="Pause game" title="Pause / resume">Ⅱ<span class="hide-on-mobile"> PAUSE</span></button></div>
+  </header>
+  <div id="targetCard" class="target-card hidden" aria-live="polite"><div class="target-icon">⬡</div><div><small>DELIVER TO</small><b id="targetName">Post Office</b><span id="targetDirection">Follow the golden beacon</span></div><div id="targetArrow" class="target-arrow">↑</div></div>
+  <div id="notice" class="notice" role="status"></div>
+  <div id="countdown" class="countdown hidden"></div>
+  <div class="bottom-hud">
+    <div class="desktop-controls"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span> / Arrow keys to steer</span><span class="key space">SPACE</span><span>Boost</span></div>
+    <div class="legend"><i class="dot gold"></i> YOU <i class="dot cyan"></i> ECHOES <i class="dot dest"></i> DELIVERY BEACON</div>
+    <div id="boostStatus" class="boost-status"><b>BOOST READY</b><div><i id="boostbar"></i></div></div>
+  </div>
+  <div class="touch-controls" id="touchControls" aria-label="Touch controls">
+    <div class="dpad"><button data-dir="N" class="up" aria-label="Steer up">▲</button><button data-dir="W" class="left" aria-label="Steer left">◀</button><div class="pad-center">STEER</div><button data-dir="E" class="right" aria-label="Steer right">▶</button><button data-dir="S" class="down" aria-label="Steer down">▼</button></div>
+    <button id="mobileBoost" class="boost-btn" aria-label="Activate boost"><span>⚡</span> BOOST</button>
+  </div>
+  <section id="startScreen" class="overlay">
+    <div class="panel start-panel">
+      <div class="pill"><i></i> ORIGINAL ARCADE · 60 SECOND RUNS</div>
+      <div class="title-kicker">THE CITY REMEMBERS YOUR ROUTE.</div>
+      <h1>RICKSHAW<br><em>PARADOX.</em></h1>
+      <p class="lead">Deliver parcels across a monsoon-lit city. Every delivery creates a ghost rickshaw that <b>repeats your exact route.</b> Can you outdrive yourself?</p>
+      <div class="three-steps"><div><span class="step-ico">01</span><b>DELIVER</b><small>Reach the gold beacon.</small></div><div><span class="step-ico cyan-text">02</span><b>CREATE ECHO</b><small>Every route comes back.</small></div><div><span class="step-ico">03</span><b>SURVIVE</b><small>Crashes cost 5 seconds.</small></div></div>
+      <button id="start" class="primary">START 60-SECOND RUN <span>▶</span></button>
+      <div class="start-foot"><span>WASD / arrows · Space for boost</span><span>Touch controls on mobile</span></div>
+      <div class="best-line"><span>YOUR BEST</span><strong id="startBest">0</strong><span>POINTS</span></div>
+    </div>
+    <div class="art-note"><span class="live-dot"></span> 3D · LOCAL HIGH SCORE · NO SIGN-IN</div>
+  </section>
+  <section id="pauseScreen" class="overlay hidden"><div class="panel compact"><div class="pill">TIME FROZEN</div><h2>PAUSED.</h2><p>Your echoes are waiting.</p><button id="resume" class="primary">RESUME RUN</button><button class="secondary" id="restartFromPause">RESTART</button></div></section>
+  <section id="endScreen" class="overlay hidden"><div class="panel end-panel"><div class="pill" id="endBadge">RUN COMPLETE</div><h2 id="endTitle">TIME'S UP.</h2><p id="endLine">The city remembers every turn.</p><div class="final-score"><span>FINAL SCORE</span><strong id="finalScore">0000</strong><small id="newBest">PERSONAL BEST: 0</small></div><div class="results"><div><b id="finalDeliveries">0</b><span>PARCELS</span></div><div><b id="finalEchoes">0</b><span>ECHOES</span></div><div><b id="finalCrashes">0</b><span>CRASHES</span></div></div><button id="replay" class="primary">PLAY AGAIN <span>↻</span></button><button id="copyScore" class="secondary">COPY SCORE</button></div></section>
+  <div id="fatal" class="fatal hidden">This browser couldn't start 3D graphics. Please enable hardware acceleration or try another modern browser.</div>
+</main>
+<script type="module" src="./game.mjs"></script>
+</body></html>
